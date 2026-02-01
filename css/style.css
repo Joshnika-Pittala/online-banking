@@ -1,0 +1,371 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+html, body {
+    height: 100%;
+}
+
+/*  container styling*/
+.container {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px 40px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    
+}
+/* Admin container- width for table*/
+.admin-container{
+    max-width: 800px;
+    overflow-x:auto;
+}
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background-color: #4caf50;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #45a049;
+}
+.error {
+    color: red;
+    font-size: 13px;
+    display: block;
+    margin-top: 5px;
+}
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+nav {
+    background-color: #4caf50;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+/*Table Styling*/
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+ th, td {
+    padding: 12px;
+    text-align:center;
+    border: 1px solid #ccc;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #4caf50;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Scroll for small screens */
+@media(max-width: 768px){
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    th {
+        text-align: left;
+    }
+    tr {
+        margin-bottom: 15px;
+    }
+    td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        text-align: left;
+        font-weight: bold;
+    }
+}
+/* LANDING PAGE */
+.landing-header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(to right, #0047ab, #007bff);
+    color: white;
+}
+
+.landing-header h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.landing-header p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.landing-buttons .btn {
+    padding: 12px 25px;
+    margin: 10px;
+    text-decoration: none;
+    color: white;
+    background: #28a745;
+    border-radius: 6px;
+    font-size: 16px;
+}
+/* PAGE WRAPPER FOR FOOTER FIX */
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+    padding: 50px 80px;
+    background: #f5f7fa;
+    flex: 1;
+}
+
+.feature-box {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+/* Hover like medical project */
+.feature-box:hover {
+    transform: translateY(-6px);
+    
+}
+
+
+.feature-box i {
+    font-size: 36px;
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.feature-box h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+.feature-box p {
+    font-size: 14px;
+    color: #555;
+}
+
+
+.landing-footer {
+    text-align: center;
+    padding: 15px;
+    background: #222;
+    color: #ccc;
+}
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+     background: #f4f6fb;
+     min-height: 100vh;
+}
+
+.app-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+    background: linear-gradient(to right, #1f3c88, #2f6df6);
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.nav-right a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn-outline {
+    background: white;
+    color: #1f3c88 !important;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+.hero {
+    background: linear-gradient(to right, #1f3c88, #2f6df6);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.btn-primary {
+    background: white;
+    color: #1f3c88;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+    padding: 12px 30px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* =========================
+   RESPONSIVE (MOBILE / TABLET)
+   ========================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+
+    .app-nav {
+        padding: 12px 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr); /* 2 per row */
+        padding: 40px 30px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .app-nav {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .nav-right a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-buttons a {
+        display: block;
+        width: 100%;
+        max-width: 260px;
+        margin: 10px auto;
+    }
+
+    .features {
+        grid-template-columns: 1fr; /* 1 per row */
+        padding: 30px 20px;
+    }
+
+    .container {
+        width: 90%;
+        margin: 30px auto;
+        padding: 25px 20px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+}
+/* FIX TABLE OVERFLOW */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-container {
+  max-width: 700px;
+  margin: 40px auto;
+}
+
+
+

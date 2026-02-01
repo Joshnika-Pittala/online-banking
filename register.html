@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Banking - Register</title>
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+    <nav class="app-nav">
+  <div class="nav-left">
+    <span class="logo">🏦 MyBank</span>
+  </div>
+
+  <div class="nav-right" id="navAuth">
+    <!-- JS will control buttons -->
+  </div>
+</nav>
+
+    <div class="container">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <input type="text" id="account" placeholder="Account Number" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button type="submit">Register</button>
+            <small id="phoneError" class="error"></small>
+            <small id="accountError" class="error"></small>
+        </form>
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+        <p id="registerError" class="error"></p>
+    </div>
+    <script src="js/auth.js"></script>
+    <script>
+  const navAuth = document.getElementById("navAuth");
+
+  navAuth.innerHTML = `
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+    <a href="register.html" class="btn-outline">Sign Up</a>
+  `;
+</script>
+<script>
+  if (performance.navigation.type === 1) {
+    window.location.href = "index.html";
+  }
+</script>
+
+
+</body>
+</html>

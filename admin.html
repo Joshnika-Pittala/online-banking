@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+    <nav class="app-nav">
+  <div class="nav-left">
+    <span class="logo">🏦 MyBank</span>
+  </div>
+
+  <div class="nav-right" id="navAuth">
+    <!-- JS will control buttons -->
+  </div>
+</nav>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="transfer.html">Transfer</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="admin.html">Admin</a>
+    <a href="login.html" id="logout">Logout</a>
+</nav>
+<div class="container admin-container">
+    <h2>Admin Panel - All Users</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Account</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+        <tbody id="usersTable"></tbody>
+    </table>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

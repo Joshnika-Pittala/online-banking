@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transactions</title>
+<link rel="stylesheet" href="css/style.css">
+
+
+</head>
+<body>
+    <nav class="app-nav">
+  <div class="nav-left">
+    <span class="logo">🏦 MyBank</span>
+  </div>
+
+  <div class="nav-right" id="navAuth">
+    <!-- JS will control buttons -->
+  </div>
+</nav>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="transfer.html">Transfer</a>
+    <a href="transactions.html">Transactions</a>
+    <a href="admin.html">Admin</a>
+    <a href="login.html" id="logout">Logout</a>
+</nav>
+<div class="container admin-container">
+    <h2>Transaction History</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="txnTable"></tbody>
+        </table>
+    </div>
+</div>
+
+
+<script src="js/transactions.js"></script>
+</body>
+</html>
