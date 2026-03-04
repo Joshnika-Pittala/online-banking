@@ -3,48 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Transactions</title>
-<link rel="stylesheet" href="css/style.css">
+<title>MyBank – Transactions</title>
 
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+}
 
+/* NAVBAR */
+nav {
+  background:#1e3a8a;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav .logo {
+  color:#fff;
+  font-size:20px;
+  font-weight:bold;
+}
+
+nav a {
+  color:#fff;
+  margin-left:15px;
+  text-decoration:none;
+}
+
+nav a.active {
+  color:#ffd700;
+  font-weight:bold;
+}
+
+/* CONTAINER */
+.container {
+  max-width:900px;
+  background:#fff;
+  margin:40px auto;
+  padding:25px;
+  border-radius:8px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align:center;
+}
+
+input {
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+button {
+  padding:10px 15px;
+  margin-top:15px;
+  background:#1e3a8a;
+  color:white;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#163172;
+}
+
+.balance-box {
+  background:#eef2ff;
+  padding:15px;
+  margin:20px 0;
+  border-radius:6px;
+  font-size:18px;
+}
+
+/* TABLE */
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+
+table, th, td {
+  border:1px solid #ccc;
+}
+
+th {
+  background:#1e3a8a;
+  color:white;
+  padding:10px;
+}
+
+td {
+  padding:10px;
+  text-align:center;
+}
+
+.success {
+  color:green;
+  margin-top:10px;
+}
+
+.error {
+  color:red;
+  margin-top:10px;
+}
+</style>
 </head>
-<body>
-    <nav class="app-nav">
-  <div class="nav-left">
-    <span class="logo">🏦 MyBank</span>
-  </div>
 
-  <div class="nav-right" id="navAuth">
-    <!-- JS will control buttons -->
-  </div>
-</nav>
+<body>
 
 <nav>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="transfer.html">Transfer</a>
-    <a href="transactions.html">Transactions</a>
-    <a href="admin.html">Admin</a>
-    <a href="login.html" id="logout">Logout</a>
+  <div class="logo">🏦 MyBank</div>
+  <div>
+    <a href="index.html">Dashboard</a>
+    <a href="transaction.html" class="active">Transactions</a>
+    <a href="login.html">Logout</a>
+  </div>
 </nav>
-<div class="container admin-container">
-    <h2>Transaction History</h2>
 
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>Date & Time</th>
-                    <th>From</th>
-                    <th>To</th>
-                    <th>Amount</th>
-                </tr>
-            </thead>
-            <tbody id="txnTable"></tbody>
-        </table>
-    </div>
+<div class="container">
+
+<h2>Bank Transactions</h2>
+
+<div class="balance-box">
+  Available Balance: ₹ <span id="balance">50000</span>
 </div>
 
+<h3>Transfer Money</h3>
 
-<script src="js/transactions.js"></script>
+<input type="text" id="accountNumber" placeholder="Enter Receiver Account Number">
+<input type="number" id="amount" placeholder="Enter Amount">
+
+<button onclick="transferMoney()">Transfer</button>
+
+<p id="message"></p>
+
+<h3>Transaction History</h3>
+
+<table>
+<thead>
+<tr>
+  <th>Date</th>
+  <th>Account No</th>
+  <th>Amount (₹)</th>
+  <th>Status</th>
+</tr>
+</thead>
+<tbody id="historyTable">
+</tbody>
+</table>
+
+</div>
+
+<script>
+let balance = 50000;
+
+function transferMoney() {
+  const accNo = document.getElementById("accountNumber").value;
+  const amount = parseInt(document.getElementById("amount").value);
+  const message = document.getElementById("message");
+
+  message.innerHTML = "";
+
+  if (accNo.length < 8) {
+    message.innerHTML = "<span class='error'>Invalid Account Number</span>";
+    return;
+  }
+
+  if (!amount || amount <= 0) {
+    message.innerHTML = "<span class='error'>Enter valid amount</span>";
+    return;
+  }
+
+  if (amount > balance) {
+    message.innerHTML = "<span class='error'>Insufficient Balance</span>";
+    return;
+  }
+
+  balance -= amount;
+  document.getElementById("balance").innerText = balance;
+
+  const table = document.getElementById("historyTable");
+  const row = table.insertRow();
+  
+  row.insertCell(0).innerText = new Date().toLocaleString();
+  row.insertCell(1).innerText = accNo;
+  row.insertCell(2).innerText = amount;
+  row.insertCell(3).innerText = "Success";
+
+  message.innerHTML = "<span class='success'>Transaction Successful!</span>";
+
+  document.getElementById("accountNumber").value = "";
+  document.getElementById("amount").value = "";
+}
+</script>
+
 </body>
 </html>

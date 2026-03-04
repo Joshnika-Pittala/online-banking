@@ -3,49 +3,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Online Banking - Login</title>
-<link rel="stylesheet" href="css/style.css">
+<title>MyBank – Secure Login</title>
 
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f4f6f8;
+  margin:0;
+}
 
+/* NAVBAR */
+nav {
+  background:#1e3a8a;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav .logo {
+  color:#fff;
+  font-size:20px;
+  font-weight:bold;
+}
+
+nav a {
+  color:#fff;
+  margin-left:15px;
+  text-decoration:none;
+}
+
+nav a.active {
+  color:#ffd700;
+  font-weight:bold;
+}
+
+/* CONTAINER */
+.container {
+  max-width:420px;
+  background:#fff;
+  margin:60px auto;
+  padding:25px;
+  border-radius:8px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align:center;
+  margin-bottom:20px;
+}
+
+input, select {
+  width:100%;
+  padding:10px;
+  margin-top:12px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  margin-top:18px;
+  background:#1e3a8a;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover {
+  background:#163172;
+}
+
+.error {
+  color:red;
+  font-size:13px;
+}
+
+.success {
+  color:green;
+  font-size:14px;
+  text-align:center;
+  margin-top:8px;
+}
+
+.password-container {
+  position:relative;
+}
+
+.toggle-password {
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+}
+
+.links {
+  display:flex;
+  justify-content:space-between;
+  margin-top:12px;
+  font-size:14px;
+}
+
+.links a {
+  text-decoration:none;
+  color:#1e3a8a;
+  font-weight:bold;
+}
+
+.security-box {
+  background:#eef2ff;
+  padding:10px;
+  border-radius:5px;
+  margin-top:12px;
+  font-size:14px;
+}
+</style>
 </head>
-<body>
-    <nav class="app-nav">
-  <div class="nav-left">
-    <span class="logo">🏦 MyBank</span>
-  </div>
 
-  <div class="nav-right" id="navAuth">
-    <!-- JS will control buttons -->
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">🏦 MyBank</div>
+  <div>
+    <a href="login.html" class="active">Login</a>
+    <a href="register.html">Register</a>
   </div>
 </nav>
 
-    <div class="container">
-        <h2>Login</h2>
-        <form id="loginForm">
-            <input type="email" id="email" placeholder="Email" required>
-            <input type="password" id="password" placeholder="Password" required>
-            <button type="submit">Login</button>
-        </form>
-        <p>Don't have an account? <a href="register.html">Register here</a></p>
-        <p id="loginError" class="error"></p>
-    </div>
-    <script src="js/auth.js"></script>
-    
-<script>
-  const navAuth = document.getElementById("navAuth");
+<!-- LOGIN FORM -->
+<div class="container">
+<h2>Secure Login</h2>
 
-  navAuth.innerHTML = `
-    <a href="index.html">Home</a>
-    <a href="login.html">Login</a>
-    <a href="register.html" class="btn-outline">Sign Up</a>
-  `;
-</script>
+<form id="loginForm">
+
+<input type="tel" id="loginId" placeholder="Mobile Number (10 digits)">
+<small id="loginIdError" class="error"></small>
+
+<select id="loginMethod">
+  <option value="password">Login with Password</option>
+  <option value="otp">Login with OTP</option>
+</select>
+
+<div class="security-box">
+🔐 Security Phrase: <strong>MyBank Secure</strong>
+</div>
+
+<!-- PASSWORD -->
+<div class="password-container" id="passwordBox">
+  <input type="password" id="password" placeholder="Password">
+  <span class="toggle-password" onclick="togglePassword()">👁️</span>
+</div>
+<small id="passwordError" class="error"></small>
+
+<!-- OTP SECTION -->
+<div id="otpBox" style="display:none;">
+  <button type="button" onclick="sendOTP()">Send OTP</button>
+  <input type="number" id="otp" placeholder="Enter OTP">
+  <small id="otpError" class="error"></small>
+  <p id="otpDisplay" class="success"></p>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="links">
+  <a href="#">Forgot Password?</a>
+  <a href="register.html">New User?</a>
+</div>
+</div>
+
 <script>
-  if (performance.navigation.type === 1) {
-    window.location.href = "index.html";
+let generatedOTP;
+
+/* Toggle password */
+function togglePassword() {
+  password.type = password.type === "password" ? "text" : "password";
+}
+
+/* Switch login method */
+loginMethod.addEventListener("change", function () {
+  if (this.value === "otp") {
+    passwordBox.style.display = "none";
+    otpBox.style.display = "block";
+  } else {
+    passwordBox.style.display = "block";
+    otpBox.style.display = "none";
   }
-</script>
+});
 
+/* Send OTP */
+function sendOTP() {
+  loginIdError.textContent = "";
+  otpDisplay.textContent = "";
+
+  if (loginId.value.length !== 10) {
+    loginIdError.textContent = "Enter valid 10-digit mobile number";
+    return;
+  }
+
+  generatedOTP = Math.floor(100000 + Math.random() * 900000);
+  otpDisplay.textContent = "Demo OTP: " + generatedOTP;
+}
+
+/* Login submit */
+loginForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  document.querySelectorAll(".error").forEach(e => e.textContent="");
+
+  if (loginId.value.length !== 10) {
+    loginIdError.textContent = "Valid mobile number required";
+    return;
+  }
+
+  if (loginMethod.value === "password") {
+    if (password.value.length < 8) {
+      passwordError.textContent = "Invalid password";
+      return;
+    }
+  }
+
+  if (loginMethod.value === "otp") {
+    if (otp.value != generatedOTP) {
+      otpError.textContent = "Invalid OTP";
+      return;
+    }
+  }
+
+  alert("Login Successful!");
+  window.location.href = "transactions.html";
+});
+</script>
 
 </body>
 </html>
